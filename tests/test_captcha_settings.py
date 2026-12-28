@@ -55,7 +55,7 @@ async def test_mode_and_threshold_from_the_settings(save):
 
 
 async def test_every_place_gets_a_row(site, save):
-    """New places appear by themselves; rows of removed apps go away."""
+    """New places appear by themselves; rows of unknown ones do not show."""
     await save(provider="altcha", places=[{"place": "gone", "mode": "always"}])
     doc = await site.get_doc("CaptchaSettings")
     assert [r["place"] for r in doc["places"]] == [p.name for p in captcha_registry.places()]
@@ -71,6 +71,26 @@ async def test_new_place_shows_before_the_next_save(site, save, monkeypatch):
     doc = await site.get_doc("CaptchaSettings")
     assert doc["places"][-1]["place"] == "appeal"
     assert doc["places"][-1]["mode"] == "always"
+
+
+async def test_a_place_not_loaded_here_keeps_its_mode(site, save, monkeypatch):
+    """Saved where its app did not load, it must not fall back to the default."""
+    await save(
+        provider="altcha",
+        places=[{"place": "login", "mode": "always"}, {"place": "registration", "mode": "never"}],
+    )
+    everything = captcha_registry.places()
+    with monkeypatch.context() as here:
+        here.setattr(
+            captcha_registry, "places", lambda: [p for p in everything if p.name == "login"]
+        )
+        saved = await save(max_failures=5)
+        assert [r["place"] for r in saved["places"]] == ["login"]  # hidden, not lost
+        await save(max_failures=6)
+    doc = await site.get_doc("CaptchaSettings")
+    modes = {r["place"]: r["mode"] for r in doc["places"]}
+    assert (modes["login"], modes["registration"]) == ("always", "never")
+    assert len(doc["places"]) == len(everything)
 
 
 async def test_mode_the_place_has_not_got_is_refused(save):
