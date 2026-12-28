@@ -1,0 +1,13 @@
+{
+  "include": [
+    "captcha",
+    "tests"
+  ],
+  "extraPaths": [
+    ".",
+    "../grunt"
+  ],
+  "venvPath": "../grunt",
+  "venv": ".venv",
+  "pythonVersion": "3.15"
+}

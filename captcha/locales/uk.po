@@ -1,0 +1,83 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: captcha\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Place"
+msgstr "Місце"
+
+msgid "Where"
+msgstr "Де"
+
+msgid "When to ask"
+msgstr "Коли питати"
+
+msgid "When one place of the site asks for a CAPTCHA."
+msgstr "Коли одне з місць сайту питає капчу."
+
+msgid "CAPTCHA"
+msgstr "CAPTCHA"
+
+msgid "Which CAPTCHA the site uses and where visitors meet it."
+msgstr "Яку капчу використовує сайт і де її бачать відвідувачі."
+
+msgid "CAPTCHA for sign-in, registration and public forms: ALTCHA, Turnstile, hCaptcha"
+msgstr "Капча для входу, реєстрації та публічних форм: ALTCHA, Turnstile, hCaptcha"
+
+msgid "Provider"
+msgstr "Провайдер"
+
+msgid "Empty - CAPTCHA is off everywhere. ALTCHA runs on this server and needs no keys, only a site opened over HTTPS. Turnstile and hCaptcha load from their own servers and need keys from there."
+msgstr "Порожньо — капчу вимкнено всюди. ALTCHA працює на цьому сервері й не потребує ключів, лише щоб сайт відкривався через HTTPS. Turnstile і hCaptcha завантажуються зі своїх серверів і потребують отриманих там ключів."
+
+msgid "Site key"
+msgstr "Ключ сайту"
+
+msgid "Secret key"
+msgstr "Секретний ключ"
+
+msgid "A saved key is not shown again - to change it, enter a new one."
+msgstr "Збережений ключ більше не показується: щоб змінити його, введіть новий."
+
+msgid "Where to ask"
+msgstr "Де питати"
+
+msgid "Accounts are also created by an emailed sign-in code: to keep robots out, leave both «Registration» and «Sign-in code by email» on."
+msgstr "Обліковий запис створюється і через код входу на пошту: щоб не пускати роботів, залиште увімкненими і «Реєстрація», і «Код входу на пошту»."
+
+msgid "Places"
+msgstr "Місця"
+
+msgid "Failed attempts"
+msgstr "Невдалі спроби"
+
+msgid "How many failed sign-ins in 15 minutes, for one address or from one IP, before «After failed attempts» asks for a CAPTCHA."
+msgstr "Скільки невдалих входів за 15 хвилин, для однієї адреси чи з однієї IP-адреси, має бути, щоб режим «Після невдалих спроб» запитав капчу."
+
+msgid "Never"
+msgstr "Ніколи"
+
+msgid "Always"
+msgstr "Завжди"
+
+msgid "After failed attempts"
+msgstr "Після невдалих спроб"
+
+msgid "As the form asks"
+msgstr "Як вказано у формі"
+
+msgid "There is no CAPTCHA provider “%(name)s” on this site"
+msgstr "На цьому сайті немає провайдера капчі «%(name)s»"
+
+msgid "%(provider)s needs: %(keys)s"
+msgstr "Для %(provider)s потрібно заповнити: %(keys)s"
+
+msgid "The site's Content-Security-Policy blocks %(provider)s. Add to it in System Settings: %(lines)s"
+msgstr "Content-Security-Policy сайту блокує %(provider)s. Додайте до неї в системних налаштуваннях: %(lines)s"
+
+msgid "“%(place)s” can only be: %(modes)s"
+msgstr "Для «%(place)s» можливо лише: %(modes)s"

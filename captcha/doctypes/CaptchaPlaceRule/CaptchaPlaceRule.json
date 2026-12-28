@@ -1,0 +1,31 @@
+{
+  "name": "CaptchaPlaceRule",
+  "label": "Place",
+  "module": "captcha",
+  "doctype": "DocType",
+  "is_child": true,
+  "fields": [
+    {
+      "fieldname": "place",
+      "label": "Place",
+      "fieldtype": "Data",
+      "hidden": true
+    },
+    {
+      "fieldname": "label",
+      "label": "Where",
+      "fieldtype": "Data",
+      "read_only": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "mode",
+      "label": "When to ask",
+      "fieldtype": "Select",
+      "options_source": "captcha.mode",
+      "required": true,
+      "in_list_view": true
+    }
+  ],
+  "description": "When one place of the site asks for a CAPTCHA."
+}

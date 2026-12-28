@@ -1,0 +1,77 @@
+{
+  "name": "CaptchaSettings",
+  "label": "CAPTCHA",
+  "module": "captcha",
+  "doctype": "DocType",
+  "is_singleton": true,
+  "icon": "shield-check",
+  "description": "Which CAPTCHA the site uses and where visitors meet it.",
+  "masked_fields": [
+    "secret_key"
+  ],
+  "fields": [
+    {
+      "fieldname": "sec_provider",
+      "label": "Provider",
+      "fieldtype": "Section"
+    },
+    {
+      "fieldname": "provider",
+      "label": "Provider",
+      "fieldtype": "Select",
+      "options_source": "captcha.provider",
+      "description": "Empty - CAPTCHA is off everywhere. ALTCHA runs on this server and needs no keys, only a site opened over HTTPS. Turnstile and hCaptcha load from their own servers and need keys from there."
+    },
+    {
+      "fieldname": "col_provider_2",
+      "label": "",
+      "fieldtype": "Column"
+    },
+    {
+      "fieldname": "site_key",
+      "label": "Site key",
+      "fieldtype": "Data",
+      "depends_on": "eval:doc.provider && doc.provider !== 'altcha'"
+    },
+    {
+      "fieldname": "secret_key",
+      "label": "Secret key",
+      "fieldtype": "Password",
+      "depends_on": "eval:doc.provider && doc.provider !== 'altcha'",
+      "no_copy": true,
+      "description": "A saved key is not shown again - to change it, enter a new one.",
+      "no_history": true
+    },
+    {
+      "fieldname": "sec_places",
+      "label": "Where to ask",
+      "fieldtype": "Section"
+    },
+    {
+      "fieldname": "places",
+      "label": "Places",
+      "fieldtype": "Table",
+      "options": "CaptchaPlaceRule",
+      "description": "Accounts are also created by an emailed sign-in code: to keep robots out, leave both «Registration» and «Sign-in code by email» on."
+    },
+    {
+      "fieldname": "max_failures",
+      "label": "Failed attempts",
+      "fieldtype": "Int",
+      "default": "3",
+      "min_value": 1,
+      "max_value": 100,
+      "description": "How many failed sign-ins in 15 minutes, for one address or from one IP, before «After failed attempts» asks for a CAPTCHA."
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "actions": [
+        "read",
+        "write",
+        "create"
+      ]
+    }
+  ]
+}

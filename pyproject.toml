@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[project]
+name = "captcha"
+# From git tags vX.Y.Z (grunt release).
+dynamic = ["version"]
+description = "CAPTCHA for sign-in, registration and public forms: ALTCHA, Turnstile, hCaptcha"
+authors = [{ name = "Taras", email = "taras_shevchenko@grunt.ua" }]
+requires-python = ">=3.15"
+dependencies = [
+    "altcha>=2.6.0",  # proof-of-work challenges of the ALTCHA provider
+]
+
+[tool.grunt]
+title = "CAPTCHA"
+icon = "shield-check"
+# No menu of its own: the settings are an item of the framework's «Settings».
+extends = ["grunt"]
+depends_on = []
+# The framework versions this app runs on (an app loads only on them).
+required_grunt = ">=0.32.2.dev18"
+
+# Installed into apps/grunt/.venv by `grunt app deps`: uv must not create
+# a .venv or uv.lock here (`uv run` in this folder would).
+[tool.uv]
+managed = false
+
+[tool.hatch.version]
+source = "vcs"
+
+[tool.hatch.version.raw-options]
+fallback_version = "0.0.0"
+
+# Versions are tags vX.Y.Z only, as `grunt release` reads them: other tags
+# (say agent-vX.Y.Z for a part released on its own) must not count.
+[tool.hatch.version.raw-options.scm.git]
+describe_command = ["git", "describe", "--dirty", "--tags", "--long", "--match", "v[0-9]*"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["captcha"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
