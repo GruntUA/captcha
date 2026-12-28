@@ -12,7 +12,7 @@ from grunt.i18n import _
 
 from captcha.doctypes.CaptchaPlaceRule.CaptchaPlaceRule import CaptchaPlaceRule
 lazy from captcha.csp import blocked_origins
-lazy from captcha.places import MASK, mode_labels, rows_for_places
+lazy from captcha.places import MASK, mode_labels, rows_for_places, rows_not_here
 lazy from captcha.policy import missing_keys
 
 
@@ -29,7 +29,9 @@ class CaptchaSettings(Document):
     # end: auto-generated types
 
     async def validate(self) -> None:
-        self.update({"places": rows_for_places(self.places or [])})
+        stored = await CaptchaSettings.get_cached()
+        rows = rows_for_places(self.places or [])
+        self.update({"places": rows + rows_not_here(stored.places or [])})
         self._check_modes()
         await self._keep_secret()
         if not self.provider:
@@ -63,8 +65,8 @@ class CaptchaSettings(Document):
         labels = mode_labels()
         allowed = {place.name: place.modes for place in captcha_registry.places()}
         for row in self.places:
-            modes = allowed[row.place or ""]
-            if row.mode not in modes:
+            modes = allowed.get(row.place or "")
+            if modes is not None and row.mode not in modes:
                 throw(
                     _("“%(place)s” can only be: %(modes)s")
                     % {"place": row.label, "modes": ", ".join(labels[mode] for mode in modes)}

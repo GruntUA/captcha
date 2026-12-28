@@ -1,0 +1,18 @@
+# Merging the pull request of `grunt release --app captcha` into master tags
+# the `chore(release): vX.Y.Z` commit and publishes the GitHub release - the steps
+# live in the framework's workflow.
+name: Release
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    uses: GruntUA/Grunt/.github/workflows/release.yml@develop
+    permissions:
+      contents: write
