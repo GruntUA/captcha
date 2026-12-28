@@ -20,7 +20,7 @@ icon = "shield-check"
 extends = ["grunt"]
 depends_on = []
 # The framework versions this app runs on (an app loads only on them).
-required_grunt = ">=0.32.2.dev18"
+required_grunt = ">=0.32.2.dev20"
 
 # Installed into apps/grunt/.venv by `grunt app deps`: uv must not create
 # a .venv or uv.lock here (`uv run` in this folder would).
